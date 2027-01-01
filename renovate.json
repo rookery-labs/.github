@@ -45,6 +45,31 @@
       "matchUpdateTypes": ["major"],
       "automerge": false,
       "labels": ["dependencies", "breaking-change", "needs-review"]
+    },
+    {
+      "description": "Keep floating major/minor CI runtime versions so runners use cached latest patches",
+      "matchManagers": ["github-actions"],
+      "matchDepTypes": ["uses-with"],
+      "matchDepNames": ["node", "go", "python", "java"],
+      "enabled": false
+    },
+    {
+      "description": "Keep minimum Python and setuptools compatibility constraints stable in pyproject.toml",
+      "matchManagers": ["pep621"],
+      "matchDepNames": ["python", "setuptools"],
+      "enabled": false
+    },
+    {
+      "description": "Keep minimum Node/npm engine constraints stable in package.json",
+      "matchManagers": ["npm"],
+      "matchDepTypes": ["engines"],
+      "enabled": false
+    },
+    {
+      "description": "Keep minimum Go module directive stable in go.mod",
+      "matchManagers": ["gomod"],
+      "matchDepTypes": ["golang"],
+      "enabled": false
     }
   ]
 }
